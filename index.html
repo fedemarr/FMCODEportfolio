@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FMCODE — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #080808;
+  --white: #f5f5f0;
+  --accent: #e8ff00;
+  --gray: #1a1a1a;
+  --mid: #888;
+  --border: rgba(245,245,240,0.08);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Manrope',sans-serif; background:var(--black); color:var(--white); overflow-x:hidden; cursor:none; }
+
+.cur { width:10px; height:10px; background:var(--accent); border-radius:50%; position:fixed; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); }
+.cur-ring { width:36px; height:36px; border:1px solid var(--accent); border-radius:50%; position:fixed; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); opacity:0.4; transition:left 0.1s ease,top 0.1s ease; }
+
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1.2rem 5%;
+  background:rgba(8,8,8,0.92); backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.logo { font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:0.05em; color:var(--white); text-decoration:none; }
+.logo em { color:var(--accent); font-style:normal; }
+.nav-right { display:flex; align-items:center; gap:2rem; }
+.nav-right a { color:var(--mid); text-decoration:none; font-size:0.82rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; transition:color 0.2s; }
+.nav-right a:hover { color:var(--white); }
+.nav-btn { background:var(--accent) !important; color:var(--black) !important; padding:0.5rem 1.2rem; border-radius:2px; }
+
+/* HERO */
+.hero {
+  min-height: 55vh;
+  padding: 9rem 5% 4rem;
+  border-bottom:1px solid var(--border);
+  position:relative; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:flex-end;
+}
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(232,255,0,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232,255,0,0.03) 1px, transparent 1px);
+  background-size:40px 40px;
+}
+.hero::after {
+  content:'';
+  position:absolute; top:-100px; right:-100px;
+  width:500px; height:500px;
+  background:radial-gradient(ellipse, rgba(232,255,0,0.06), transparent 65%);
+}
+
+.hero-label { font-size:0.72rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin-bottom:1rem; position:relative; z-index:1; opacity:0; animation:up 0.7s 0.2s forwards; }
+
+h1 { font-family:'Bebas Neue',sans-serif; font-size:clamp(4rem,10vw,8rem); line-height:0.9; letter-spacing:0.01em; margin-bottom:1.5rem; position:relative; z-index:1; opacity:0; animation:up 0.7s 0.3s forwards; }
+h1 .out { -webkit-text-stroke:1.5px var(--white); color:transparent; }
+h1 em { color:var(--accent); font-style:normal; }
+
+.hero-sub { font-size:1rem; color:var(--mid); line-height:1.7; max-width:500px; font-weight:300; position:relative; z-index:1; opacity:0; animation:up 0.7s 0.4s forwards; }
+.hero-sub strong { color:var(--white); font-weight:600; }
+
+/* STATS BAR */
+.stats-bar {
+  display:flex; border-bottom:1px solid var(--border);
+}
+.stat-item {
+  flex:1; padding:1.5rem 5%;
+  border-right:1px solid var(--border);
+  display:flex; flex-direction:column; gap:4px;
+}
+.stat-item:last-child { border-right:none; }
+.stat-n { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; color:var(--accent); line-height:1; }
+.stat-l { font-size:0.72rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--mid); }
+
+/* PROYECTOS */
+#proyectos { padding:5rem 5%; }
+.sec-label { font-size:0.72rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin-bottom:0.8rem; display:block; }
+h2 { font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,5vw,4.5rem); line-height:0.95; margin-bottom:0.8rem; }
+.sec-sub { color:var(--mid); font-size:0.95rem; line-height:1.7; font-weight:300; margin-bottom:3rem; }
+
+.proyectos-list { display:flex; flex-direction:column; }
+
+.proyecto {
+  display:grid; grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--border);
+  gap:0;
+  transition:background 0.3s;
+}
+.proyecto:last-child { border-bottom:1px solid var(--border); }
+.proyecto:hover { background:rgba(255,255,255,0.02); }
+
+.proyecto-info {
+  padding:3rem 3rem 3rem 0;
+  border-right:1px solid var(--border);
+  display:flex; flex-direction:column; justify-content:space-between;
+}
+
+.proyecto-num { font-family:'Bebas Neue',sans-serif; font-size:4rem; color:rgba(245,245,240,0.06); line-height:1; margin-bottom:1rem; }
+
+.proyecto-tags { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1rem; }
+.ptag {
+  font-size:0.68rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+  padding:0.25rem 0.65rem; border-radius:2px; border:1px solid var(--border);
+  color:var(--mid);
+}
+.ptag.live { background:rgba(232,255,0,0.1); border-color:rgba(232,255,0,0.3); color:var(--accent); }
+
+.proyecto h3 { font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:0.02em; margin-bottom:0.5rem; line-height:1; }
+.proyecto-rubro { font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); margin-bottom:1rem; }
+.proyecto-desc { font-size:0.9rem; color:var(--mid); line-height:1.7; font-weight:300; margin-bottom:1.5rem; flex:1; }
+
+.proyecto-techs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1.5rem; }
+.tech { font-size:0.68rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; padding:0.25rem 0.6rem; background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:2px; color:var(--mid); }
+
+.proyecto-link {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  color:var(--white); text-decoration:none;
+  font-weight:700; font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase;
+  border-bottom:1px solid var(--accent); padding-bottom:2px;
+  transition:color 0.2s; width:fit-content;
+}
+.proyecto-link:hover { color:var(--accent); }
+
+/* Preview lado derecho */
+.proyecto-preview {
+  padding:3rem;
+  display:flex; align-items:center; justify-content:center;
+}
+
+.browser-mock {
+  width:100%; border:1px solid var(--border); border-radius:10px; overflow:hidden;
+  background:var(--gray);
+}
+.browser-bar {
+  background:#222; padding:0.6rem 1rem;
+  display:flex; align-items:center; gap:6px;
+  border-bottom:1px solid var(--border);
+}
+.browser-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.b1 { background:#ff5f57; }
+.b2 { background:#febc2e; }
+.b3 { background:#28c840; }
+.browser-url {
+  flex:1; background:rgba(255,255,255,0.06); border-radius:4px;
+  padding:0.25rem 0.7rem; font-size:0.68rem; color:var(--mid);
+  margin-left:8px; font-family:monospace;
+}
+.browser-content {
+  padding:1.5rem; min-height:180px;
+  display:flex; flex-direction:column; justify-content:center; gap:0.6rem;
+}
+
+/* Suplementos preview */
+.prev-supl-hero { background:#111; border-radius:6px; padding:1rem; margin-bottom:0.5rem; }
+.prev-badge { display:inline-block; background:rgba(255,200,0,0.15); border:1px solid rgba(255,200,0,0.3); color:#ffc800; font-size:0.58rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:0.2rem 0.5rem; border-radius:2px; margin-bottom:0.5rem; }
+.prev-h { font-family:'Bebas Neue',sans-serif; font-size:1.3rem; color:#f5f5f0; line-height:1; margin-bottom:0.3rem; }
+.prev-sub-txt { font-size:0.62rem; color:#666; margin-bottom:0.7rem; }
+.prev-btn { display:inline-block; background:#ffc800; color:#000; font-size:0.62rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; padding:0.35rem 0.8rem; border-radius:3px; }
+.prev-prods { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; }
+.prev-prod { background:#111; border-radius:4px; padding:0.5rem; text-align:center; }
+.prev-prod-ico { font-size:1rem; margin-bottom:3px; }
+.prev-prod-name { font-size:0.55rem; color:#888; }
+.prev-prod-price { font-size:0.6rem; font-weight:700; color:#ffc800; }
+
+/* GCG Acero preview */
+.prev-gcg-hero { background:#0f0f0f; border-radius:6px; padding:1rem; margin-bottom:0.5rem; border:1px solid rgba(200,180,140,0.1); }
+.prev-gcg-tag { font-size:0.55rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#b8a882; margin-bottom:0.4rem; }
+.prev-gcg-h { font-family:'Bebas Neue',sans-serif; font-size:1.2rem; color:#f5f5f0; line-height:1; margin-bottom:0.3rem; }
+.prev-gcg-sub { font-size:0.58rem; color:#666; margin-bottom:0.7rem; line-height:1.4; }
+.prev-gcg-btn { display:inline-block; background:#b8a882; color:#000; font-size:0.6rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; padding:0.3rem 0.7rem; border-radius:2px; }
+.prev-gcg-stats { display:flex; gap:8px; margin-top:0.6rem; }
+.prev-gcg-stat { background:#161616; border-radius:4px; padding:0.4rem 0.6rem; text-align:center; flex:1; }
+.prev-gcg-num { font-family:'Bebas Neue',sans-serif; font-size:1rem; color:#b8a882; }
+.prev-gcg-lbl { font-size:0.5rem; color:#555; }
+
+/* Kiosco preview */
+.prev-kiosco { background:#111; border-radius:6px; padding:1rem; }
+.prev-kiosco-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:0.8rem; }
+.prev-kiosco-title { font-size:0.65rem; font-weight:700; color:#888; letter-spacing:0.08em; text-transform:uppercase; }
+.prev-kiosco-live { font-size:0.55rem; font-weight:700; color:#e8ff00; background:rgba(232,255,0,0.1); padding:0.2rem 0.5rem; border-radius:2px; }
+.prev-kiosco-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin-bottom:0.7rem; }
+.prev-kiosco-stat { background:#1a1a1a; border-radius:4px; padding:0.5rem; text-align:center; }
+.prev-kiosco-num { font-family:'Bebas Neue',sans-serif; font-size:1.1rem; color:#e8ff00; }
+.prev-kiosco-lbl { font-size:0.5rem; color:#555; }
+.prev-kiosco-bars { display:flex; align-items:flex-end; gap:3px; height:35px; }
+.bar { flex:1; background:rgba(232,255,0,0.12); border-radius:2px 2px 0 0; }
+.bar.hi { background:#e8ff00; }
+
+/* SEPARADOR */
+.divider { height:1px; background:var(--border); }
+
+/* CTA FINAL */
+.cta-section {
+  padding:5rem 5%;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:2rem; flex-wrap:wrap;
+  background:var(--gray);
+  border-top:1px solid var(--border);
+}
+.cta-left h2 { font-family:'Bebas Neue',sans-serif; font-size:clamp(2rem,4vw,3.5rem); line-height:0.95; margin-bottom:0.5rem; }
+.cta-left h2 em { color:var(--accent); font-style:normal; }
+.cta-left p { color:var(--mid); font-size:0.9rem; font-weight:300; }
+.cta-btns { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; }
+.btn-main { display:inline-flex; align-items:center; gap:0.5rem; background:var(--accent); color:var(--black); padding:1rem 2rem; font-weight:800; font-size:0.82rem; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; border-radius:2px; transition:opacity 0.2s; }
+.btn-main:hover { opacity:0.88; }
+.btn-ghost { color:var(--white); text-decoration:none; font-weight:600; font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase; border-bottom:1px solid var(--border); padding-bottom:2px; transition:border-color 0.2s, color 0.2s; }
+.btn-ghost:hover { border-color:var(--accent); color:var(--accent); }
+
+footer { padding:2rem 5%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; border-top:1px solid var(--border); }
+.footer-logo { font-family:'Bebas Neue',sans-serif; font-size:1.4rem; }
+.footer-logo em { color:var(--accent); font-style:normal; }
+.footer-copy { font-size:0.8rem; color:var(--mid); }
+
+.reveal { opacity:0; transform:translateY(24px); transition:opacity 0.6s ease, transform 0.6s ease; }
+.reveal.in { opacity:1; transform:translateY(0); }
+@keyframes up { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+@media(max-width:768px) {
+  .proyecto { grid-template-columns:1fr; }
+  .proyecto-info { padding:2rem 0; border-right:none; border-bottom:1px solid var(--border); }
+  .proyecto-preview { padding:1.5rem 0; }
+  .stats-bar { flex-wrap:wrap; }
+  .stat-item { min-width:50%; }
+  .nav-right a:not(.nav-btn) { display:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="ring"></div>
+
+<nav>
+  <a href="#" class="logo">FM<em>CODE</em></a>
+  <div class="nav-right">
+    <a href="#proyectos">Proyectos</a>
+    <a href="https://wa.me/5491127056803" target="_blank" class="nav-btn">Hablemos</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label">Portfolio — Trabajos reales</div>
+  <h1>LO QUE<br><span class="out">CONSTRUIMOS</span><br><em>FUNCIONA</em></h1>
+  <p class="hero-sub">Proyectos reales, clientes reales. <strong>Software a medida, e-commerce y landing pages</strong> que están funcionando hoy.</p>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar reveal">
+  <div class="stat-item">
+    <div class="stat-n">3</div>
+    <div class="stat-l">Proyectos entregados</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-n">1</div>
+    <div class="stat-l">Software activo</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-n">100%</div>
+    <div class="stat-l">A medida</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-n">0</div>
+    <div class="stat-l">Templates genéricos</div>
+  </div>
+</div>
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <span class="sec-label reveal">Trabajos</span>
+  <h2 class="reveal">PROYECTOS</h2>
+  <p class="sec-sub reveal">Cada proyecto construido desde cero para el cliente.</p>
+
+  <div class="proyectos-list">
+
+    <!-- 1. Suplementos Acu -->
+    <div class="proyecto reveal">
+      <div class="proyecto-info">
+        <div>
+          <div class="proyecto-num">01</div>
+          <div class="proyecto-tags">
+            <span class="ptag live">● Live</span>
+            <span class="ptag">E-Commerce</span>
+            <span class="ptag">Tienda online</span>
+          </div>
+          <div class="proyecto-rubro">Nutrición deportiva</div>
+          <h3>SUPLEMENTOS ACU</h3>
+          <p class="proyecto-desc">Tienda online completa para una marca de suplementos deportivos. Catálogo de productos, carrito de compras, sistema de descuentos con cupones, panel de administración y envíos a todo el país. Hecha a medida, sin plataformas de terceros ni comisiones.</p>
+          <div class="proyecto-techs">
+            <span class="tech">E-Commerce</span>
+            <span class="tech">Panel Admin</span>
+            <span class="tech">Cupones</span>
+            <span class="tech">Carrito</span>
+            <span class="tech">Responsive</span>
+          </div>
+        </div>
+        <a href="https://suplementoacu.com" target="_blank" class="proyecto-link">Ver proyecto →</a>
+      </div>
+      <div class="proyecto-preview">
+        <div class="browser-mock">
+          <div class="browser-bar">
+            <div class="browser-dot b1"></div>
+            <div class="browser-dot b2"></div>
+            <div class="browser-dot b3"></div>
+            <div class="browser-url">suplementoacu.com</div>
+          </div>
+          <div class="browser-content">
+            <div class="prev-supl-hero">
+              <div class="prev-badge">🚀 Envío gratis +$50.000</div>
+              <div class="prev-h">LLEVÁ TU CUERPO<br>AL LÍMITE</div>
+              <div class="prev-sub-txt">Suplementos de calidad premium para atletas de verdad.</div>
+              <div class="prev-btn">VER TIENDA →</div>
+            </div>
+            <div class="prev-prods">
+              <div class="prev-prod"><div class="prev-prod-ico">💪</div><div class="prev-prod-name">Whey Protein</div><div class="prev-prod-price">$18.500</div></div>
+              <div class="prev-prod"><div class="prev-prod-ico">⚡</div><div class="prev-prod-name">Creatina</div><div class="prev-prod-price">$12.000</div></div>
+              <div class="prev-prod"><div class="prev-prod-ico">🔥</div><div class="prev-prod-name">Pre-Workout</div><div class="prev-prod-price">$15.000</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. GCG Acero -->
+    <div class="proyecto reveal">
+      <div class="proyecto-info">
+        <div>
+          <div class="proyecto-num">02</div>
+          <div class="proyecto-tags">
+            <span class="ptag live">● Live</span>
+            <span class="ptag">Landing Page</span>
+            <span class="ptag">Corporativo</span>
+          </div>
+          <div class="proyecto-rubro">Herrería premium · Zona Norte GBA</div>
+          <h3>GCG ACERO</h3>
+          <p class="proyecto-desc">Landing page corporativa para una herrería premium especializada en proyectos residenciales a medida. Presentación de servicios, galería de proyectos, proceso de trabajo y formulario de presupuesto directo por WhatsApp. Diseño elegante que transmite calidad y profesionalismo.</p>
+          <div class="proyecto-techs">
+            <span class="tech">Landing Page</span>
+            <span class="tech">WhatsApp CTA</span>
+            <span class="tech">Galería</span>
+            <span class="tech">Responsive</span>
+          </div>
+        </div>
+        <a href="https://fedemarr.github.io/GCG-ACERO/" target="_blank" class="proyecto-link">Ver proyecto →</a>
+      </div>
+      <div class="proyecto-preview">
+        <div class="browser-mock">
+          <div class="browser-bar">
+            <div class="browser-dot b1"></div>
+            <div class="browser-dot b2"></div>
+            <div class="browser-dot b3"></div>
+            <div class="browser-url">gcgacero.com.ar</div>
+          </div>
+          <div class="browser-content">
+            <div class="prev-gcg-hero">
+              <div class="prev-gcg-tag">Herrería · Acero · Vidrio</div>
+              <div class="prev-gcg-h">DISEÑO EN ACERO<br>QUE PERDURA.</div>
+              <div class="prev-gcg-sub">Fabricamos proyectos residenciales a medida con precisión y estética premium.</div>
+              <div class="prev-gcg-btn">SOLICITAR PRESUPUESTO</div>
+              <div class="prev-gcg-stats">
+                <div class="prev-gcg-stat"><div class="prev-gcg-num">+200</div><div class="prev-gcg-lbl">Proyectos</div></div>
+                <div class="prev-gcg-stat"><div class="prev-gcg-num">100%</div><div class="prev-gcg-lbl">A medida</div></div>
+                <div class="prev-gcg-stat"><div class="prev-gcg-num">GBA</div><div class="prev-gcg-lbl">Zona Norte</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Kiosco -->
+    <div class="proyecto reveal">
+      <div class="proyecto-info">
+        <div>
+          <div class="proyecto-num">03</div>
+          <div class="proyecto-tags">
+            <span class="ptag live">● En producción</span>
+            <span class="ptag">Software</span>
+            <span class="ptag">SaaS</span>
+          </div>
+          <div class="proyecto-rubro">Sistema de gestión · Buenos Aires</div>
+          <h3>SOFTWARE DE KIOSCO</h3>
+          <p class="proyecto-desc">Sistema de gestión completo para kioscos desarrollado íntegramente a medida. Control de stock con alertas de quiebre, registro de ventas en tiempo real, cierre de caja y reportes estadísticos. Actualmente en uso por un cliente real en Buenos Aires. Arquitectura multi-tenant lista para escalar a múltiples kioscos.</p>
+          <div class="proyecto-techs">
+            <span class="tech">PostgreSQL</span>
+            <span class="tech">Railway</span>
+            <span class="tech">Multi-tenant</span>
+            <span class="tech">Dashboard</span>
+            <span class="tech">Reportes</span>
+          </div>
+        </div>
+        <a href="https://wa.me/5491127056803?text=Hola,%20quiero%20saber%20más%20sobre%20el%20software%20de%20kiosco" target="_blank" class="proyecto-link">Consultar demo →</a>
+      </div>
+      <div class="proyecto-preview">
+        <div class="browser-mock">
+          <div class="browser-bar">
+            <div class="browser-dot b1"></div>
+            <div class="browser-dot b2"></div>
+            <div class="browser-dot b3"></div>
+            <div class="browser-url">app.fmcode.com.ar</div>
+          </div>
+          <div class="browser-content">
+            <div class="prev-kiosco">
+              <div class="prev-kiosco-header">
+                <span class="prev-kiosco-title">Panel de hoy</span>
+                <span class="prev-kiosco-live">● En vivo</span>
+              </div>
+              <div class="prev-kiosco-stats">
+                <div class="prev-kiosco-stat"><div class="prev-kiosco-num">$84K</div><div class="prev-kiosco-lbl">Ventas hoy</div></div>
+                <div class="prev-kiosco-stat"><div class="prev-kiosco-num">142</div><div class="prev-kiosco-lbl">Productos</div></div>
+                <div class="prev-kiosco-stat"><div class="prev-kiosco-num">3</div><div class="prev-kiosco-lbl">Alertas</div></div>
+              </div>
+              <div class="prev-kiosco-bars">
+                <div class="bar" style="height:40%"></div>
+                <div class="bar" style="height:65%"></div>
+                <div class="bar" style="height:50%"></div>
+                <div class="bar" style="height:80%"></div>
+                <div class="bar" style="height:55%"></div>
+                <div class="bar" style="height:70%"></div>
+                <div class="bar hi" style="height:90%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<div class="cta-section reveal">
+  <div class="cta-left">
+    <h2>¿TENÉS UN PROYECTO<br><em>EN MENTE?</em></h2>
+    <p>Primera consulta sin cargo. Respondemos en menos de 24hs.</p>
+  </div>
+  <div class="cta-btns">
+    <a href="https://wa.me/5491127056803" target="_blank" class="btn-main">Escribinos por WhatsApp →</a>
+    <a href="mailto:contacto@fmcode.com.ar" class="btn-ghost">o mandá un mail</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">FM<em>CODE</em></div>
+  <div class="footer-copy">© 2026 FMCODE · Buenos Aires, Argentina</div>
+</footer>
+
+<script>
+  const cur = document.getElementById('cur');
+  const ring = document.getElementById('ring');
+  document.addEventListener('mousemove', e => {
+    cur.style.left = e.clientX + 'px';
+    cur.style.top = e.clientY + 'px';
+    setTimeout(() => { ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px'; }, 70);
+  });
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e,i) => {
+      if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('in'), i*80); io.unobserve(e.target); }
+    });
+  }, {threshold:0.1});
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
